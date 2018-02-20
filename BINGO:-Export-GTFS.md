@@ -1,7 +1,7 @@
 # Abstract
 This document explains what we need to export DIVA data to a valid GTFS format (non-realtime data only for a first milestone) to be shown on Google maps, or other tools that support GTFS. It is a minimal setup for now, separated into six chapters for each required CSV file that must exist, to fulfill the GTFS specification. 
 
-_NB: We put either `GTFS:` or `DIVA:` as a source prefix to identify the primary source. Secondly, we add the corresponding file name or table name. The last field contains the attribute name, i.e., the CSV header column, or database table attribute. For instance, `DIVA:REC_ORT.X10:ORT_NR` means that we look at the source DIVA, the file `REC_ORT.X10`, and the attribute `ORT_NR`.
+_NB: We put either `GTFS:` or `DIVA:` as a source prefix to identify the primary source. Secondly, we add the corresponding file name or table name. The last field contains the attribute name, i.e., the CSV header column, or database table attribute. For instance, `DIVA:REC_ORT.X10:ORT_NR` means that we look at the source DIVA, the file `REC_ORT.X10`, and the attribute `ORT_NR`._
 
 
 # GTFS:stops.txt
