@@ -1,5 +1,5 @@
 # Abstract
-This document explains what we need to export DIVA data to a valid GTFS format (non-realtime data only for a first milestone) to be shown on Google maps, or other tools that support GTFS. It is a minimal setup for now, separated into six chapters for each required CSV file that must exist, to fulfill the GTFS specification. 
+This document explains what we need to export DIVA data to a valid GTFS format (non-realtime data only for a first milestone) to be shown on Google maps, or other tools that support GTFS. It is a minimal setup for now, separated into six chapters for each required CSV file that must exist, to fulfill the [GTFS specification](https://developers.google.com/transit/gtfs/reference). 
 
 _NB: We put either `GTFS:` or `DIVA:` as a source prefix to identify the primary source. Secondly, we add the corresponding file name or table name. The last field contains the attribute name, i.e., the CSV header column, or database table attribute. For instance, `DIVA:REC_ORT.X10:ORT_NR` means that we look at the source DIVA, the file `REC_ORT.X10`, and the attribute `ORT_NR`._
 
@@ -24,10 +24,10 @@ The stop_name field contains the name of a stop, station, or station entrance. P
       - Misinterpretation possible due to too general descriptions (ex, “Schulen – Scuole”, without city/town names)
       - Uppercase/lowercase for names is random
       - Missing translations (names like “- Grumser” with no text before “-”)
-    - We propose to model translations with GTFS:translations.txt and not within a single description field. However, that must be investigated further. See GTFS extensions2 for details.
+    - We propose to model translations with GTFS:translations.txt and not within a single description field. However, that must be investigated further. See [GTFS extensions](https://developers.google.com/transit/gtfs/reference/gtfs-extensions#translations) for details.
   - `GTFS:stops.txt:stop_lat` and GTFS:stops.txt:stop_lon
 The stop_lat field contains the latitude of a stop, station, or station entrance. The field value must be a valid WGS 84 latitude. The stop_lon field contains the longitude of a stop, station, or station entrance. The field value must be a valid WGS 84 longitude value from -180 to 180.
-    - `DIVA:REC_ORT.X10:ORT_POS_LAENGE` (=longitude) and ORT_POS_BREITE (=latitude) which are of the form dd°mm’ss.sss, but written as a 9-digit long integer.
+    - `DIVA:REC_ORT.X10:ORT_POS_LAENGE` (=longitude) and `ORT_POS_BREITE` (=latitude) which are of the form dd°mm’ss.sss, but written as a 9-digit long integer.
 
 
 # GTFS:agency.txt
@@ -49,7 +49,7 @@ The agency_name field contains the full name of the transit agency. Google Maps 
       - Possible translations possible (Not sure, this needs some additional clarification)
     - In addition, add a description to the “default” agencies, and define when to use those.
   - `GTFS:agency.txt:agency_url`
-The agency_url field contains the URL of the transit agency. The value must be a fully qualified URL that includes http:// or https://, and any special characters in the URL must be correctly escaped. See URI-Recommentations3 for a description of how to create fully qualified URL values.
+The agency_url field contains the URL of the transit agency. The value must be a fully qualified URL that includes http:// or https://, and any special characters in the URL must be correctly escaped. See [URI-Recommentations](http://www.w3.org/Addressing/URL/4_URI_Recommentations.html) for a description of how to create fully qualified URL values.
     - Missing in DIVA, no source found for that information
   - `GTFS:agency.txt:agency_timezone`
 The agency_timezone field contains the timezone where the transit agency is located. Timezone names never contain the space character but may contain an underscore. Please refer to http://en.wikipedia.org/wiki/List_of_tz_zones for a list of valid values. If multiple agencies are specified in the feed, each must have the same agency_timezone.
