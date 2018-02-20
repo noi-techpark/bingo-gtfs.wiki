@@ -13,7 +13,7 @@ _NB: We put either `GTFS:` or `DIVA:` as a source prefix to identify the primary
   - `GTFS:stops.txt:stop_id`
 The stop_id field contains an ID that uniquely identifies a stop, station, or station entrance. Multiple routes may use the same stop. The stop_id is used by systems as an internal identifier of this record (e.g., primary key in database), and therefore the stop_id must be dataset unique.
     - `DIVA:ORT_NR` is the only possible field for that, `DIVA:ORT_NAME`, `DIVA:ORT_REF_ORT_KUERZEL`, or `DIVA:ORT_REF_ORT_NAME` are not uniquely identifiable
-    - Stops are not specified for a driving direction, hence the latter attributes mentioned in (1.a) are not applicable
+    - Stops are not specified for a driving direction, hence the latter attributes mentioned above are not applicable
   - `GTFS:stops.txt:stop_name`
 The stop_name field contains the name of a stop, station, or station entrance. Please use a name that people will understand in the local and tourist vernacular.
     - `DIVA:REC_ORT.X10:ORT_NAME` is possible, but has some issues:
